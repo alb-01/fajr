@@ -1,0 +1,17 @@
+{
+    "name": "يلا نصلي – رجال الفجر",
+    "short_name": "رجال الفجر",
+    "description": "تسجيل حضور صلاة الفجر جماعة – تحدي الأربعين",
+    "lang": "ar",
+    "dir": "rtl",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#0f4d3f",
+    "theme_color": "#0f4d3f",
+    "icons": [
+        { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+        { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    ]
+}

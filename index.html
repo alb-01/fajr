@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>يلا نصلي – رجال الفجر</title>
+    <meta name="theme-color" content="#0f4d3f">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="رجال الفجر">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="wrap">
+    <div id="installTip" class="install-tip hidden"><span id="installTipText"></span><button type="button" id="installDismiss">إغلاق</button></div>
+    <header>
+        <div class="moon">☪</div>
+        <h1>يلا نصلي – رجال الفجر</h1>
+        <p>أربعون فجرًا في جماعة</p>
+        <div class="hadith">«مَنْ صَلَّى الصُّبْحَ فَهُوَ فِي ذِمَّةِ اللَّهِ» – رواه مسلم</div>
+    </header>
+
+    <div class="card stats">
+        <div><b id="sDay">–</b><span>اليوم الحالي</span></div>
+        <div><b id="sPeople">0</b><span>عدد الرجال</span></div>
+        <div><b id="sDone">0</b><span>أتمّوا الأربعين</span></div>
+    </div>
+
+    <nav class="tabs" id="tabs">
+        <button class="tab on" data-t="rank">الترتيب</button>
+        <button class="tab admin hidden" data-t="mark">تسجيل الحضور</button>
+        <button class="tab admin hidden" data-t="people">الأشخاص</button>
+    </nav>
+
+    <section id="rank" class="card"><h2>عدد الفجر بالجماعة لكل شخص</h2><div id="rankList"></div></section>
+
+    <section id="mark" class="card hidden">
+        <h2>تسجيل الحضور</h2>
+        <p class="note">اختر اليوم، ثم اضغط حاضر أو غائب. الضغط مرة ثانية يلغي الاختيار.</p>
+        <div class="days" id="days"></div>
+        <div id="markList"></div>
+    </section>
+
+    <section id="people" class="card hidden">
+        <h2>الأشخاص</h2>
+        <p class="note">اكتب كل اسم في سطر.</p>
+        <textarea id="newNames" placeholder="أحمد&#10;محمد&#10;خالد"></textarea>
+        <button class="btn main" id="addBtn">إضافة</button>
+        <div id="peopleList" class="mt"></div>
+        <h2 class="mt">اليوم الحالي من التحدي</h2>
+        <div class="inline"><input type="number" id="todayIn" min="1" max="40" inputmode="numeric"><button class="btn main" id="todayBtn">حفظ</button></div>
+    </section>
+
+    <section id="loginBox" class="card hidden">
+        <h2>دخول المشرف</h2>
+        <form id="loginForm">
+            <label for="password">كلمة المرور</label>
+            <input type="password" id="password" required autocomplete="current-password">
+            <button type="submit" class="btn main full">دخول</button>
+        </form>
+        <div id="loginError" class="error" role="alert"></div>
+    </section>
+
+    <footer>
+        <div id="msg"></div>
+        <button class="link" id="authBtn">دخول المشرف</button>
+    </footer>
+</div>
+<script src="script.js"></script>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+</script>
+</body>
+</html>
